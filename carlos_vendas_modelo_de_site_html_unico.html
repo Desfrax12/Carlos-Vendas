@@ -1,0 +1,146 @@
+<!-- Carlos Vendas - Modelo de site (single-file HTML)
+     Instruções: salve este arquivo como `index.html` e abra no navegador.
+     - Substitua `MERCADO_SHOPS_URL` pela URL da sua loja Mercado Shops.
+     - Substitua imagens em /assets/ ou troque os `src` nas cards.
+     - Atualize o número do WhatsApp e textos conforme precisar.
+-->
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carlos Vendas — Mercearia Online</title>
+  <style>
+    :root{--red:#d64535;--yellow:#f5b400;--muted:#f6f6f6;--text:#111}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; color:var(--text); background:#fff}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid #eee}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--red),#ff7a59);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav a{margin:0 10px;color:#333;text-decoration:none}
+    .phone{font-weight:600}
+
+    .hero{background:var(--red);color:#fff;padding:44px 24px;text-align:center}
+    .hero h1{margin:0;font-size:28px;line-height:1.05}
+    .hero .cta{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{border:0;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btn-primary{background:rgba(255,255,255,0.18);color:#fff}
+    .btn-yellow{background:var(--yellow);color:#111}
+
+    .container{max-width:1100px;margin:26px auto;padding:0 16px}
+    h2{margin:18px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#fff;border-radius:12px;border:1px solid #eee;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+    .card img{width:100%;height:160px;object-fit:contain;border-radius:8px;background:var(--muted)}
+    .card h3{margin:6px 0 0 0;font-size:16px}
+    .price{font-weight:800;margin-top:6px}
+    .card .actions{margin-top:auto;display:flex;gap:8px}
+    .small{font-size:14px;padding:10px;border-radius:8px}
+
+    footer{margin-top:30px;padding:20px;text-align:center;background:#fafafa;color:#666}
+
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:22px}.header-buttons{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">CV</div>
+      <div>
+        <div style="font-weight:800">Carlos Vendas</div>
+        <div style="font-size:13px;color:#666">Mercearia | Entrega rápida</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#promocoes">Promoções</a>
+      <a href="#contato">Contato</a>
+      <span class="phone">(82) 9999-0000</span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Tudo que você precisa da mercearia direto pra sua casa!</h1>
+      <div class="cta">
+        <button class="btn btn-primary">Comprar Online</button>
+        <button class="btn btn-yellow" id="whatsappBtn">Pedir no WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 id="produtos">Produtos em destaque</h2>
+    <div class="grid" id="productGrid">
+      <!-- cards gerados por JS -->
+    </div>
+
+    <h2 id="promocoes">Promoções</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:220px;padding:14px;background:linear-gradient(90deg,#fff6e5,#fff);border-radius:12px;border:1px solid #f0e1c8">Promo: Arroz 5kg por R$ 19,90</div>
+      <div style="flex:1;min-width:220px;padding:14px;background:linear-gradient(90deg,#fff6e5,#fff);border-radius:12px;border:1px solid #f0e1c8">Promo: Leite caixa 1L por R$ 3,49</div>
+    </div>
+
+    <h2 id="contato">Fale conosco</h2>
+    <p>Peça pelo WhatsApp ou acesse nossa loja online via Mercado Shops.</p>
+
+  </main>
+
+  <footer>
+    © Carlos Vendas — Site modelo • Use este arquivo como base. Substitua imagens, preços e links.
+  </footer>
+
+  <script>
+    // ======= CONFIG =======
+    // Substitua pelo link da sua loja Mercado Shops (ex: https://carlosvendas.mercadoshops.com.br)
+    const MERCADO_SHOPS_URL = 'https://SEU_MERCADO_SHOPS_AQUI';
+    // Número genérico para visualização — substitua pelo seu número no formato internacional/DDD
+    const WHATSAPP_NUMBER = '558299990000'; // 55 = Brasil, 82 = DDD
+
+    // Produtos de exemplo — substitua pelos seus
+    const PRODUCTS = [
+      {id:1,name:'Arroz 5kg',category:'Alimentos',price:23.90, img:'https://images.unsplash.com/photo-1598515214564-9f0f7b5c1a3a?auto=format&fit=crop&w=600&q=60'},
+      {id:2,name:'Sabão em pó 1kg',category:'Higiene e Limpeza',price:10.00, img:'https://images.unsplash.com/photo-1586201375759-8f2f3f8f6c09?auto=format&fit=crop&w=600&q=60'},
+      {id:3,name:'Leite 1L',category:'Frios e Laticínios',price:5.80, img:'https://images.unsplash.com/photo-1585238342026-2b3a77f85c84?auto=format&fit=crop&w=600&q=60'},
+      {id:4,name:'Refrigerante 2L',category:'Bebidas',price:7.50, img:'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=600&q=60'},
+      {id:5,name:'Óleo de cozinha 900ml',category:'Alimentos',price:12.50, img:'https://images.unsplash.com/photo-1582719478141-6e5f7e9aa5d8?auto=format&fit=crop&w=600&q=60'},
+      {id:6,name:'Detergente 500ml',category:'Higiene e Limpeza',price:3.40, img:'https://images.unsplash.com/photo-1605902711622-cfb43c44367e?auto=format&fit=crop&w=600&q=60'}
+    ];
+
+    // ======= RENDER =======
+    const grid = document.getElementById('productGrid');
+    function formatPrice(v){return 'R$ ' + v.toFixed(2).replace('.',',');}
+    PRODUCTS.forEach(p=>{
+      const c = document.createElement('div'); c.className='card';
+      c.innerHTML = `
+        <img src="${p.img}" alt="${p.name}" />
+        <h3>${p.name}</h3>
+        <div class="price">${formatPrice(p.price)}</div>
+        <div class="actions">
+          <a class="small" href="${MERCADO_SHOPS_URL}" target="_blank" rel="noopener">Comprar Online</a>
+          <button class="small" onclick="openWhatsApp('${p.name}')">Pedir no WhatsApp</button>
+        </div>
+      `;
+      grid.appendChild(c);
+    });
+
+    // ======= WhatsApp action =======
+    function openWhatsApp(productName){
+      const text = encodeURIComponent(`Olá! Quero pedir: ${productName} — por favor, me informem preço final e entrega. \nNome: \nEndereço: `);
+      // API do WhatsApp (abre chat) - usa número com código do país
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+      window.open(url,'_blank');
+    }
+
+    document.getElementById('whatsappBtn').addEventListener('click', ()=>{
+      const text = encodeURIComponent('Olá! Gostaria de fazer um pedido.');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`,'_blank');
+    });
+
+    // Nota: Quando publicar no servidor ou hospedar no GitHub Pages, troque MERCADO_SHOPS_URL pelo link real.
+  </script>
+</body>
+</html>
